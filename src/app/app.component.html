@@ -1,0 +1,107 @@
+<header class="nav">
+  <div class="container nav__inner">
+    <div class="brand" (click)="scrollTo('home')">{{ name }}</div>
+    <nav class="nav__links">
+      <a (click)="scrollTo('about')">About</a>
+      <a (click)="scrollTo('projects')">Projects</a>
+      <a (click)="scrollTo('skills')">Skills</a>
+      <a (click)="scrollTo('contact')">Contact</a>
+      <button class="btn btn--ghost" (click)="toggleTheme()" aria-label="Toggle theme">
+        <span *ngIf="!dark()">🌙</span><span *ngIf="dark()">☀️</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="section hero">
+    <div class="container hero__grid">
+      <div>
+        <h1 class="hero__title">{{ name }}</h1>
+        <h2 class="hero__role">{{ role }}</h2>
+        <p class="muted">{{ tagline }}</p>
+        <p class="muted">Based in {{ location }}</p>
+        <div class="hero__cta">
+          <a class="btn" (click)="scrollTo('projects')">View Projects</a>
+          <a class="btn btn--ghost" href="assets/vladislavsandrejevsdev.pdf" download>Download CV</a>
+        </div>
+        <div class="socials">
+          <a *ngFor="let s of socials" [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+        </div>
+      </div>
+      <div class="hero__photo">
+        <img src="assets/my_portrait.jpg" alt="Photo of {{ name }}">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h3 class="section__title">About</h3>
+      <p>
+        I’m a developer who loves building performant, accessible, and maintainable front-ends.
+        I value clear architecture, thoughtful UX, and automation that saves teams time.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects" class="section alt">
+    <div class="container">
+      <h3 class="section__title">Projects</h3>
+      <div class="cards">
+        <article class="card" *ngFor="let p of projects">
+          <div class="card__head">
+            <h4>{{ p.title }}</h4>
+            <a *ngIf="p.link" [href]="p.link" target="_blank" rel="noopener" class="card__link">↗</a>
+          </div>
+          <p class="muted">{{ p.desc }}</p>
+          <div class="tags">
+            <span class="tag" *ngFor="let t of p.tags">{{ t }}</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h3 class="section__title">Skills</h3>
+      <ul class="chips">
+        <li class="chip" *ngFor="let s of skills">{{ s }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container contact">
+      <h3 class="section__title">Contact</h3>
+      <form [formGroup]="contactForm" (ngSubmit)="submit()" novalidate>
+        <div class="grid">
+          <label>
+            <span>Name</span>
+            <input type="text" formControlName="name" placeholder="Your name">
+            <small class="error" *ngIf="f.name.touched && f.name.invalid">Please enter your name.</small>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" formControlName="email" placeholder="you@example.com">
+            <small class="error" *ngIf="f.email.touched && f.email.invalid">Enter a valid email.</small>
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea rows="6" formControlName="message" placeholder="How can I help?"></textarea>
+          <small class="error" *ngIf="f.message.touched && f.message.invalid">Tell me a bit more.</small>
+        </label>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>© {{ year }} {{ name }}</span>
+    <a (click)="scrollTo('home')">Back to top ↑</a>
+  </div>
+</footer>
